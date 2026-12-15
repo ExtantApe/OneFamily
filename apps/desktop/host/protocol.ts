@@ -2,7 +2,7 @@
  * What the window and the Node host say to each other. The window imports these as types only, so no
  * Node code reaches the web view.
  */
-import type { MatchSide } from '@extantape/onefamily-core'
+import type { MatchSide } from '@extantape/onceremoved-core'
 import type { PedigreeDocument } from '@extantape/onepedigree-core'
 import type { ExtensionStatus } from './extension/bridge'
 import type { LabelInstruction } from './extension/wire'
@@ -76,7 +76,7 @@ export type KitSummary = {
 
 export type KitsResult = {
   kits: KitSummary[]
-  /** The family kits compared with each other on this Mac, from their raw DNA. */
+  /** The family kits compared with each other on this computer, from their raw DNA. */
   /** `fits`: every published relationship (Shared cM Project v4) whose range holds totalCm, in plain words. */
   comparisons: { a: string; b: string; totalCm: number; segments: number; longestCm: number; map: string; fits: string[] }[]
 }
@@ -102,7 +102,7 @@ export type TheoryResult =
       recorded: PedigreeDocument
       /** The person the planted question is about, and the two candidate fathers. */
       question: { child: string; recordedFather: string; biologicalFather: string }
-      /** The recorded tree plus the candidate fathers, in OnePedigree's uncertainParents shape (OneFamily will use it from 0.1.0-alpha.21). */
+      /** The recorded tree plus the candidate fathers, in OnePedigree's uncertainParents shape (Once Removed will use it from 0.1.0-alpha.21). */
       theory: TheoryDocument
     }
 
@@ -173,7 +173,7 @@ export type HostApi = {
   cacheCheck: { params: Record<string, never>; result: { ok: boolean; rebuilt: boolean; digest: string } }
   /** A recovery copy of this library's backup key, shown once when the person asks. */
   backupKeyRecovery: { params: Record<string, never>; result: { copy: string } }
-  /** Two family kits compared on this Mac from their raw DNA, for the chromosome browser. */
+  /** Two family kits compared on this computer from their raw DNA, for the chromosome browser. */
   segments: { params: { a: string; b: string }; result: SegmentsResult }
   /** The Chrome extension: connection, waiting requests, grants, the current run and the hand-over log. */
   extensionStatus: { params: Record<string, never>; result: ExtensionView }
@@ -192,7 +192,7 @@ export type HostApi = {
   /** Trust a developer build of the extension, by its ID. Recorded in the decisions log; `confirm` must be true. */
   trustDeveloperExtension: { params: { id: string; confirm: boolean }; result: ExtensionView }
   untrustDeveloperExtension: { params: { id: string }; result: ExtensionView }
-  /** The GRCh37 genetic map: whether it's on this Mac, and where it comes from. */
+  /** The GRCh37 genetic map: whether it's on this computer, and where it comes from. */
   geneticMap: { params: Record<string, never>; result: MapStatus }
   /** Download it from its publisher, checked against a pinned checksum. `confirm` must be true. */
   downloadGeneticMap: { params: { confirm: boolean }; result: MapStatus }

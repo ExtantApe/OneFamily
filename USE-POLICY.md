@@ -1,8 +1,8 @@
-# Who we ask to use OneFamily
+# Who we ask to use Once Removed
 
-**Status: request, 2026-12-14.** The owner wrote these lines on 2026-11-10 and 2026-11-11. Since 2026-12-14 they are a request, not a license term. OneFamily is licensed under GPL 3.0 (see `LICENSE`), which lets anyone use it for any purpose and doesn't allow extra limits on use. We ask everyone to honor what's below anyway.
+**Status: request, 2026-12-14.** The owner wrote these lines on 2026-11-10 and 2026-11-11. Since 2026-12-14 they are a request, not a license term. Once Removed is licensed under GPL 3.0 (see `LICENSE`), which lets anyone use it for any purpose and doesn't allow extra limits on use. We ask everyone to honor what's below anyway.
 
-OneFamily is for people researching families: their own, or someone else's with that person's permission.
+Once Removed is for people researching families: their own, or someone else's with that person's permission.
 
 ## What it's for
 

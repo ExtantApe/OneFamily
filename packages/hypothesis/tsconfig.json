@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "paths": { "@extantape/onefamily-simulate": ["../simulate/src/index.ts"] } },
+  "compilerOptions": { "paths": { "@extantape/onceremoved-simulate": ["../simulate/src/index.ts"] } },
   "include": ["src", "test"]
 }

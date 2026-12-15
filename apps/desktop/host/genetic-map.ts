@@ -1,7 +1,7 @@
 /**
- * The GRCh37 genetic map, downloaded onto this Mac when the person asks (owner, 2026-11-11, N124 A; K653).
+ * The GRCh37 genetic map, downloaded onto this computer when the person asks (owner, 2026-11-11, N124 A; K653).
  *
- * OneFamily doesn't bundle it: no license is stated where it's published. The app names the source, downloads
+ * Once Removed doesn't bundle it: no license is stated where it's published. The app names the source, downloads
  * the file from there only after a yes, checks it against the size and SHA-256 pinned here, and keeps the
  * autosomes and X as one PLINK file in the app's own folder, with a note saying where it came from. Without
  * it, comparisons use the approximate 1 cM per Mb rule and say so.
@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
-import { parsePlinkMap, type GeneticMap } from '@extantape/onefamily-core'
+import { parsePlinkMap, type GeneticMap } from '@extantape/onceremoved-core'
 
 export const GRCH37_MAP = {
   name: 'HapMap Phase II, GRCh37 (Beagle PLINK files)',

@@ -3,13 +3,14 @@ import { mkdtempSync, readdirSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
-import { CapabilityRefused } from '@extantape/onefamily-core'
-import { decisionsPath, readDecisions } from '@extantape/onefamily-library'
+import { CapabilityRefused } from '@extantape/onceremoved-core'
+import { decisionsPath, readDecisions } from '@extantape/onceremoved-library'
 import { createExtensionBridge, ExtensionRefused, MOCK_SITE, type ExtensionData, type HandoverEntry } from '../host/extension/bridge'
 import { encodeFrame, FrameReader, FramingError, MAX_TO_CHROME } from '../host/extension/framing'
 import { installPlan, manifestTemplate, nativeHostManifest } from '../host/extension/manifest'
 import { callerOrigin, runRelay } from '../host/extension/relay'
-import { listenForExtension } from '../host/extension/socket'
+import { listenForExtension, socketPath } from '../host/extension/socket'
+import { defaultStateDir } from '../host/state'
 import { extensionRegister, MOCK_SITE_TERMS } from '../host/extension/terms'
 import { APP_COMMANDS, EXTENSION_REQUESTS, SESSION_GRANT_MS, type AppMessage } from '../host/extension/wire'
 import { createHost } from '../host/handlers'
@@ -105,14 +106,41 @@ describe('only our extension can connect', () => {
   })
 
   it('keeps the committed manifest template in step, and plans the install without writing anything', () => {
-    expect(readFileSync(new URL('../native-host/com.extantape.onefamily.json.template', import.meta.url), 'utf8')).toBe(manifestTemplate())
-    const plan = installPlan({ home: '/Volumes/Test/someone', node: '/opt/homebrew/bin/node', hostScript: '/Apps/OneFamily/native-host.mjs', developerIds: [DEV] })
-    expect(plan.map((f) => f.path)).toEqual([
-      '/Volumes/Test/someone/Library/Application Support/OneFamily/native-host/onefamily-native-host',
-      '/Volumes/Test/someone/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.extantape.onefamily.json',
+    expect(readFileSync(new URL('../native-host/com.extantape.onceremoved.json.template', import.meta.url), 'utf8')).toBe(manifestTemplate())
+    const plan = installPlan({ home: '/Volumes/Test/someone', node: '/opt/homebrew/bin/node', hostScript: '/Apps/OnceRemoved/native-host.mjs', developerIds: [DEV] })
+    expect(plan.registry).toEqual([])
+    expect(plan.files.map((f) => f.path)).toEqual([
+      '/Volumes/Test/someone/Library/Application Support/OnceRemoved/native-host/onceremoved-native-host',
+      '/Volumes/Test/someone/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.extantape.onceremoved.json',
     ])
-    expect(JSON.parse(plan[1]!.content).allowed_origins).toEqual([`chrome-extension://${DEV}/`])
-    expect(JSON.parse(plan[1]!.content).path).toBe(plan[0]!.path)
+    expect(JSON.parse(plan.files[1]!.content).allowed_origins).toEqual([`chrome-extension://${DEV}/`])
+    expect(JSON.parse(plan.files[1]!.content).path).toBe(plan.files[0]!.path)
+  })
+
+  it('plans the Windows install: a .cmd launcher, the manifest beside it, and one per-user registry value', () => {
+    const plan = installPlan({
+      home: 'C:\\Users\\someone',
+      appData: 'C:\\Users\\someone\\AppData\\Roaming',
+      node: 'C:\\Program Files\\Once Removed\\node.exe',
+      hostScript: 'C:\\Program Files\\Once Removed\\host\\native-host.mjs',
+      developerIds: [DEV],
+      platform: 'win32',
+    })
+    const dir = 'C:\\Users\\someone\\AppData\\Roaming\\OnceRemoved\\native-host'
+    expect(plan.files.map((f) => f.path)).toEqual([`${dir}\\onceremoved-native-host.cmd`, `${dir}\\com.extantape.onceremoved.json`])
+    expect(plan.files[0]!.content).toContain('"C:\\Program Files\\Once Removed\\node.exe" "C:\\Program Files\\Once Removed\\host\\native-host.mjs" %*')
+    expect(JSON.parse(plan.files[1]!.content).path).toBe(plan.files[0]!.path)
+    expect(plan.registry).toEqual([{ key: 'HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.extantape.onceremoved', value: plan.files[1]!.path }])
+  })
+
+  it('refuses a Windows host path that is not absolute', () => {
+    expect(() => nativeHostManifest({ path: 'native-host.cmd', extensionIds: [DEV], platform: 'win32' })).toThrow(/absolute/)
+  })
+
+  it('finds the state folder and the extension link on both systems', () => {
+    expect(defaultStateDir('win32', { APPDATA: 'C:\\Users\\someone\\AppData\\Roaming' })).toBe('C:\\Users\\someone\\AppData\\Roaming\\OnceRemoved')
+    expect(socketPath('C:\\Users\\someone\\AppData\\Roaming\\OnceRemoved', 'win32')).toMatch(/^\\\\\.\\pipe\\onceremoved-[0-9a-f]{16}$/)
+    expect(socketPath('/Users/x/OnceRemoved', 'darwin')).toBe('/Users/x/OnceRemoved/extension.sock')
   })
 })
 
@@ -146,7 +174,7 @@ describe('requests started in the extension need an OK in the app', () => {
     expect(calls).toEqual([])
     expect(bridge.status().pending.map((p) => p.id)).toEqual(['q1'])
     await bridge.decide('q1', 'deny')
-    expect(sent).toEqual([{ type: 'response', id: 'q1', ok: false, error: 'Denied in OneFamily.' }])
+    expect(sent).toEqual([{ type: 'response', id: 'q1', ok: false, error: 'Denied in Once Removed.' }])
     expect(calls).toEqual([])
     await expect(bridge.decide('q1', 'once')).rejects.toThrow(/already been answered/)
   })
@@ -156,7 +184,7 @@ describe('requests started in the extension need an OK in the app', () => {
     await conn().receive({ type: 'request', id: 'q1', request: 'newMatchesToFetch', kit: 'K' })
     advance(2 * 60 * 1000 + 1)
     bridge.expire()
-    expect(sent).toEqual([{ type: 'response', id: 'q1', ok: false, error: 'Nobody answered in OneFamily in time, so the answer is no.' }])
+    expect(sent).toEqual([{ type: 'response', id: 'q1', ok: false, error: 'Nobody answered in Once Removed in time, so the answer is no.' }])
   })
 
   it('allow once serves that request only, with the minimum, and logs it', async () => {
@@ -366,7 +394,7 @@ describe('the app host', () => {
       { type: 'response', id: 'x', ok: false, error: '"readLibrary" isn’t on the list of things the extension can ask for.' },
     ])
     const refused = await talk(`chrome-extension://${OTHER}/`, [{ type: 'hello', version: 1 }])
-    expect(refused.got).toEqual([{ type: 'response', id: 'hello', ok: false, error: expect.stringMatching(/isn’t the OneFamily extension/) }])
+    expect(refused.got).toEqual([{ type: 'response', id: 'hello', ok: false, error: expect.stringMatching(/isn’t the Once Removed extension/) }])
     expect(refused.code).toBe(1)
     const notChrome = await talk('https://example.com/', [])
     expect(notChrome.got).toEqual([{ type: 'response', id: 'hello', ok: false, error: expect.stringMatching(/Only a Chrome extension/) }])

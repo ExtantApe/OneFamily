@@ -1,7 +1,7 @@
 {
-  "name": "onefamily",
+  "name": "onceremoved",
   "private": true,
-  "description": "OneFamily: DNA-first genetic genealogy for Mac. Groups your matches before your tree can bias them, and gives odds on every family-tree hypothesis. Runs locally, no servers.",
+  "description": "Once Removed: DNA-first genetic genealogy for Mac. Groups your matches before your tree can bias them, and gives odds on every family-tree hypothesis. Runs locally, no servers.",
   "keywords": [
     "genetic-genealogy",
     "dna",
@@ -12,9 +12,9 @@
     "local-first",
     "privacy"
   ],
-  "homepage": "https://github.com/ExtantApe/OneFamily#readme",
+  "homepage": "https://github.com/ExtantApe/OnceRemoved#readme",
   "bugs": {
-    "url": "https://github.com/ExtantApe/OneFamily/issues"
+    "url": "https://github.com/ExtantApe/OnceRemoved/issues"
   },
   "license": "GPL-3.0-only",
   "type": "module",
@@ -25,8 +25,7 @@
   "scripts": {
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
-    "oneorigin": "node scripts/oneorigin.mjs"
+    "test": "pnpm -r test"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",

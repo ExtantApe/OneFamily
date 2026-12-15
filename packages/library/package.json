@@ -1,8 +1,8 @@
 {
-  "name": "@extantape/onefamily-library",
+  "name": "@extantape/onceremoved-library",
   "version": "0.0.0",
   "private": true,
-  "description": "OneFamily library: the user's folder of frozen exports and an append-only decisions log, a cache that can always be rebuilt, and checked backups with the two-backup rule.",
+  "description": "Once Removed library: the user's folder of frozen exports and an append-only decisions log, a cache that can always be rebuilt, and checked backups with the two-backup rule.",
   "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -15,5 +15,5 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
-  "dependencies": { "@extantape/onefamily-core": "workspace:*" }
+  "dependencies": { "@extantape/onceremoved-core": "workspace:*" }
 }

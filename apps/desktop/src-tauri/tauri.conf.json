@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "OneFamily",
+  "productName": "Once Removed",
   "version": "0.0.0",
-  "identifier": "com.extantape.onefamily",
+  "identifier": "com.extantape.onceremoved",
   "build": {
     "beforeDevCommand": "pnpm fetch:node && pnpm build:host && pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "OneFamily",
+        "title": "Once Removed",
         "width": 1280,
         "height": 820,
         "minWidth": 900,
@@ -29,7 +29,8 @@
     "active": true,
     "targets": [
       "app",
-      "dmg"
+      "dmg",
+      "nsis"
     ],
     "category": "Education",
     "resources": {
@@ -43,10 +44,17 @@
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
+      "icons/icon.ico",
       "icons/icon.png"
     ],
     "externalBin": [
       "binaries/node"
-    ]
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "longDescription": "Genetic genealogy that groups DNA matches before your family tree can bias them. Runs on your own computer. GPL 3.0."
   }
 }

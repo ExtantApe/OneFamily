@@ -1,6 +1,6 @@
 # Export coverage: what our exporter has to reproduce
 
-Dated 2026-11-25 (task K132). Genealogy Assistant is a program people use to export their own Ancestry match data as CSV files. OneFamily reads files in those shapes, and our own collector (the Chrome extension, ADR 0009) will have to write them. This inventory lists every column of the three file shapes, and what our code does with it today. It is clean room: it describes file shapes only.
+Dated 2026-11-25 (task K132). Genealogy Assistant is a program people use to export their own Ancestry match data as CSV files. Once Removed reads files in those shapes, and our own collector (the Chrome extension, ADR 0009) will have to write them. This inventory lists every column of the three file shapes, and what our code does with it today. It is clean room: it describes file shapes only.
 
 ## Sources used
 

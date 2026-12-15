@@ -20,7 +20,7 @@ export function TheoryScreen({ theory, onTheory, dark }: { theory: TheoryResult 
           <Icon of={EyeOff} /> {show(theory.name)}’s kit is blind
         </h2>
         <p>
-          OneFamily keeps family trees sealed until you choose to look, so your matches are grouped from the DNA before a tree can nudge them. While a kit is
+          Once Removed keeps family trees sealed until you choose to look, so your matches are grouped from the DNA before a tree can nudge them. While a kit is
           blind, nothing reads its trees, notes or ancestor hints.
         </p>
         <p>Unblinding is recorded in your library’s decisions log, with the time. It can’t be taken back: the log keeps what you saw.</p>

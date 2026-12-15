@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "paths": {
-      "@extantape/onefamily-core": ["../core/src/index.ts"]
+      "@extantape/onceremoved-core": ["../core/src/index.ts"]
     }
   },
   "include": ["src", "test"]

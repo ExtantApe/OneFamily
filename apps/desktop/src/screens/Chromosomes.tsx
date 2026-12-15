@@ -4,7 +4,7 @@ import { call } from '../api'
 import { useNames } from '../ui'
 
 /**
- * The chromosome browser: two family kits compared on this Mac, drawn chromosome by chromosome.
+ * The chromosome browser: two family kits compared on this computer, drawn chromosome by chromosome.
  * The drawing has a text equivalent (the table below it), so nothing is only visual.
  */
 export function ChromosomesScreen({ kits }: { kits: KitsResult['kits'] }) {
@@ -28,7 +28,7 @@ export function ChromosomesScreen({ kits }: { kits: KitsResult['kits'] }) {
   const rowH = 18
   return (
     <>
-      <p>Two family kits compared on this Mac from their raw DNA. No website is involved. Shared stretches are shown in orange.</p>
+      <p>Two family kits compared on this computer from their raw DNA. No website is involved. Shared stretches are shown in orange.</p>
       <div className="ol-row" style={{ gap: 16, flexWrap: 'wrap' }}>
         {[['First kit', a, setA], ['Second kit', b, setB]].map(([label, value, set]) => (
           <label key={label as string}>

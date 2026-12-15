@@ -1,9 +1,9 @@
 {
-  "name": "onefamily-extension",
+  "name": "onceremoved-extension",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "The OneFamily Chrome extension: the Mac app's collector. Stores nothing, talks to the app only through Chrome native messaging, shows match details in its side panel, and in this version visits only a local mock site.",
+  "description": "The Once Removed Chrome extension: the app's collector. Stores nothing, talks to the app only through Chrome native messaging, shows match details in its side panel, and in this version visits only a local mock site.",
   "license": "GPL-3.0-only",
   "scripts": {
     "build": "tsup",
@@ -12,8 +12,8 @@
     "mock-site": "tsup --config tsup.mock.config.ts && node mock-dist/mock-site.mjs"
   },
   "devDependencies": {
-    "@extantape/onefamily-core": "workspace:*",
-    "@extantape/onefamily-simulate": "workspace:*",
+    "@extantape/onceremoved-core": "workspace:*",
+    "@extantape/onceremoved-simulate": "workspace:*",
     "@types/node": "^24.19.2",
     "tsup": "^8.5.0",
     "typescript": "^5.9.0",

@@ -4,7 +4,7 @@ import { plantedKit } from './planted.js'
 
 /** A made-up run: `paths[i]` is match i's side-split path. */
 const run = (paths: (string | null)[], kit = 'K'): ClusterRun => ({
-  engine: { name: '@extantape/onefamily-analysis', version: '0.1.0' },
+  engine: { name: '@extantape/onceremoved-analysis', version: '0.1.0' },
   kit,
   inputs: [],
   settings: {} as ClusterRun['settings'],

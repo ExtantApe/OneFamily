@@ -1,8 +1,8 @@
 {
-  "name": "@extantape/onefamily-connectors",
+  "name": "@extantape/onceremoved-connectors",
   "version": "0.0.0",
   "private": true,
-  "description": "OneFamily connectors: importers for the files people export themselves, each checked against the terms register, with loud schema checks and provenance on every record.",
+  "description": "Once Removed connectors: importers for the files people export themselves, each checked against the terms register, with loud schema checks and provenance on every record.",
   "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -16,9 +16,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@extantape/onefamily-core": "workspace:*"
+    "@extantape/onceremoved-core": "workspace:*"
   },
   "devDependencies": {
-    "@extantape/onefamily-simulate": "workspace:*"
+    "@extantape/onceremoved-simulate": "workspace:*"
   }
 }

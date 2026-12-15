@@ -4,7 +4,7 @@ Status: accepted for v0, 2026-11-10
 
 ## Context
 
-OneFamily for Mac follows the OneOrigin pattern: Tauri 2, React and Vite in `apps/desktop`, as in OnePedigree's app. But the packages it needs aren't all web code. `@extantape/onefamily-library` reads and writes the library with `node:fs`, and its cache uses `node:sqlite`. The simulator, the importers and `compareKits` are plain TypeScript and would run anywhere. The packages must stay free of app code.
+Once Removed for Mac follows the OneOrigin pattern: Tauri 2, React and Vite in `apps/desktop`, as in OnePedigree's app. But the packages it needs aren't all web code. `@extantape/onceremoved-library` reads and writes the library with `node:fs`, and its cache uses `node:sqlite`. The simulator, the importers and `compareKits` are plain TypeScript and would run anywhere. The packages must stay free of app code.
 
 Three ways were weighed:
 
@@ -22,7 +22,7 @@ Option 3.
 - In a browser during `pnpm dev`, the Vite dev server answers the same requests at `POST /__host`, from the same `handlers.ts`. That's for development only, never part of a build, and it refuses other origins.
 - Tests call the handlers directly, on temporary folders.
 - The window imports the host's types only (`host/protocol.ts`). Pure logic the window needs (stand-in names, the first-launch steps, table filters, OnePedigree documents) lives in `src/` with its own tests.
-- The app's state file (`app-state.json`: which folder is the library, where the demo is, and the backup destinations per library) is kept in `~/Library/Application Support/OneFamily/`, beside where the cache goes, never in the library. It's written atomically.
+- The app's state file (`app-state.json`: which folder is the library, where the demo is, and the backup destinations per library) is kept in `~/Library/Application Support/OnceRemoved/`, beside where the cache goes, never in the library. It's written atomically.
 
 ## The rest of v0
 
@@ -34,7 +34,7 @@ Option 3.
 
 ## Limits and stubs
 
-- **Node ships inside the app** (decided 2026-11-15, K338). `apps/desktop/scripts/fetch-node.mjs` downloads the official Node build from nodejs.org (pinned at v26.13.0), checks it against the SHA-256 pinned in the script, and keeps only `bin/node` and Node's license. Tauri bundles it as an external binary in `Contents/MacOS/node`, and Node's license goes in `Resources/licenses`. A release build runs only that copy or `ONEFAMILY_NODE`; a development build may still fall back to Homebrew or `PATH`. It costs about 147 MB in the app and about 45 MB compressed. A Node single-executable build was set aside because it doesn't make the file smaller, and running the official binary unchanged is simpler to check. Rewriting the host in Rust was set aside because the packages need to run unchanged in Node.
+- **Node ships inside the app** (decided 2026-11-15, K338). `apps/desktop/scripts/fetch-node.mjs` downloads the official Node build from nodejs.org (pinned at v26.13.0), checks it against the SHA-256 pinned in the script, and keeps only `bin/node` and Node's license. Tauri bundles it as an external binary in `Contents/MacOS/node`, and Node's license goes in `Resources/licenses`. A release build runs only that copy or `ONCEREMOVED_NODE`; a development build may still fall back to Homebrew or `PATH`. It costs about 147 MB in the app and about 45 MB compressed. A Node single-executable build was set aside because it doesn't make the file smaller, and running the official binary unchanged is simpler to check. Rewriting the host in Rust was set aside because the packages need to run unchanged in Node.
 - **Keychain storage is a stub** (`host/keys.ts`). With no keys, backups to cloud-synced folders are refused with a plain reason, and nothing is written there.
 - **Raw DNA in the demo is stored unencrypted.** It's made up. ADR 0005's encryption of raw DNA waits on the Keychain, and real raw imports aren't in v0.
 - **The terms register isn't loaded.** The app passes an empty register, which refuses every real service. Only planted data can be read.

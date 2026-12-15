@@ -12,7 +12,7 @@
 import {
   type BlindGate, type Issue, ImportRefused, type MatchObservation, type MatchSide, type SealedFile, type SharedMatchLink,
   SYNTHETIC_SOURCES, sha256Hex, type TermsRegister,
-} from '@extantape/onefamily-core'
+} from '@extantape/onceremoved-core'
 import { parseCsv } from './csv.js'
 
 export const MATCH_LIST_REQUIRED = [

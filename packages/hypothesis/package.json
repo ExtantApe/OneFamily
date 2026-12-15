@@ -1,8 +1,8 @@
 {
-  "name": "@extantape/onefamily-hypothesis",
+  "name": "@extantape/onceremoved-hypothesis",
   "version": "0.0.0",
   "private": true,
-  "description": "OneFamily hypothesis engine: scores competing family trees against observed shared DNA by simulating each tree, and reports odds, never a single answer.",
+  "description": "Once Removed hypothesis engine: scores competing family trees against observed shared DNA by simulating each tree, and reports odds, never a single answer.",
   "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -15,5 +15,5 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
-  "dependencies": { "@extantape/onefamily-simulate": "workspace:*" }
+  "dependencies": { "@extantape/onceremoved-simulate": "workspace:*" }
 }

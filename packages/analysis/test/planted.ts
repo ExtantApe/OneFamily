@@ -3,10 +3,10 @@
  * real importer, plus the truth about how each match is related to the kit.
  */
 import { fileURLToPath } from 'node:url'
-import { BlindGate } from '@extantape/onefamily-core'
+import { BlindGate } from '@extantape/onceremoved-core'
 import { loadTermsRegister } from '../../core/src/node.js'
-import { importGenealogyAssistant, type ImportResult } from '@extantape/onefamily-connectors'
-import { exportKit, standardFamily, type Family, type Person } from '@extantape/onefamily-simulate'
+import { importGenealogyAssistant, type ImportResult } from '@extantape/onceremoved-connectors'
+import { exportKit, standardFamily, type Family, type Person } from '@extantape/onceremoved-simulate'
 
 const terms = loadTermsRegister(fileURLToPath(new URL('../../../terms', import.meta.url)))
 const enc = new TextEncoder()
