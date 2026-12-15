@@ -6,6 +6,7 @@ import { decisionsPath, readDecisions } from '@extantape/onefamily-library'
 import { createHost, stampToIso } from '../host/handlers'
 import type { KeyStore } from '../host/keys'
 import { keychainStore, type SecurityRunner } from '../host/keychain'
+import { USE_POLICY_VERSION } from '../host/protocol'
 
 const tmp = () => mkdtempSync(join(tmpdir(), 'onefamily-app-'))
 const T0 = new Date('2026-11-10T12:00:00Z')
@@ -38,7 +39,7 @@ describe('first launch, on the host', () => {
     await expect(h.declareUse({ use: 'wildlife-agency' })).rejects.toThrow(/asked once/)
     const log = await readDecisions(decisionsPath(join(root, 'lib')))
     expect(log.map((d) => d.kind)).toEqual(['use-declaration'])
-    expect(log[0]!.data).toMatchObject({ use: 'personal', policy: 'draft 2026-11-10' })
+    expect(log[0]!.data).toMatchObject({ use: 'personal', policy: USE_POLICY_VERSION })
   })
 
   it('needs two destinations by default, and steps down one recorded confirmation at a time', async () => {

@@ -1,10 +1,10 @@
-# Who may use OneFamily
+# Who we ask to use OneFamily
 
-**Status: draft, 2026-11-10.** This policy was decided by the owner. The wording below still needs a legal review before the first release.
+**Status: request, 2026-12-14.** The owner wrote these lines on 2026-11-10 and 2026-11-11. Since 2026-12-14 they are a request, not a license term. OneFamily is licensed under GPL 3.0 (see `LICENSE`), which lets anyone use it for any purpose and doesn't allow extra limits on use. We ask everyone to honor what's below anyway.
 
 OneFamily is for people researching families: their own, or someone else's with that person's permission.
 
-## Allowed
+## What it's for
 
 - Personal family research.
 - Research for someone else, such as a relative, a friend, a client or an adoptee.
@@ -12,18 +12,18 @@ OneFamily is for people researching families: their own, or someone else's with 
 - Identifying unknown human remains, through an accredited lab or a nonprofit such as the DNA Doe Project.
 - Wildlife agencies, for animal and wildlife cases only.
 
-## Not allowed
+## What we ask you not to do
 
 - Any use by law enforcement, or on its behalf, except through an appropriately sanctioned lab as described above.
 - Identifying suspects in a crime, even through a sanctioned lab.
 - Wildlife agencies working on human cases.
 
-The owner settled these lines on 2026-11-11. Whether the same policy covers OnePedigree and the other OneOrigin apps is a question for their maintainers, because it changes their licenses.
+The owner settled these lines on 2026-11-11.
 
 ## How it's applied
 
-- The license's Required Notice points here.
+- The README points here. The license itself doesn't, because GPL 3.0 can't carry a limit on use.
 - The app asks once, on first launch, which kind of use it will be, and keeps the answer in your library.
 - The app doesn't try to guess or watch how it's used.
 
-A local app with no servers can't police its own use. This policy sets expectations, and gives grounds to act on a known breach.
+A local app with no servers can't police its own use. This request sets expectations. It isn't a license condition, so it can't be enforced as one.

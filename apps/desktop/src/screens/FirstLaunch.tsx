@@ -121,7 +121,7 @@ function UseStep({ heading, onStatus }: { heading: React.RefObject<HTMLHeadingEl
         ))}
       </fieldset>
       <p className="ol-hint">
-        Law-enforcement use isn’t allowed, except through an appropriately sanctioned lab. The full policy is in USE-POLICY.md, which the license points to.
+        We ask that law enforcement not use it, except through an appropriately sanctioned lab. The full request is in USE-POLICY.md.
       </p>
       <ErrorBox error={error} onDismiss={() => setError(null)} />
       <button type="submit" className="ol-primary" disabled={!use || busy}>

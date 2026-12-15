@@ -32,3 +32,7 @@ Dated decisions for this repo, newest last. The fuller design plan is kept priva
 - 2026-11-25 (Software session, S3): the app's mark is read from the locked brand copy through the `@brand` alias, so there is one source. `LICENSE` is unchanged; the longer restriction wording is a draft in `docs/license-restriction-draft.md` for the owner and a legal review.
 - 2026-11-25 (owner, via Simon: "Same certificate (Recommended)"): OneFamily is signed with the same self-signed certificate as Theseus and Ariadne, which never changes. This unblocks the release workflow (K152) and tying the Keychain item to the signed app (K370).
 - 2026-11-25 (owner, via Simon: "Keep it as written (Recommended)"): the importer keeps its own clean-room coverage (`docs/export-coverage.md`), and no exporter is built until there's a partnership. K132 is closed on that.
+- 2026-12-14 (owner, "GPL plus a stated request"): OneFamily moves from PolyForm Noncommercial to GPL 3.0 only. The use policy stays, as a request in `USE-POLICY.md` and the README, not a license term. The longer restriction draft (`docs/license-restriction-draft.md`) isn't used.
+- 2026-12-14 (owner, "Once Removed"): the app's new name, as it leaves the OneOrigin suite. Renaming the repo and the app is a separate change, not made yet.
+- 2026-12-14 (owner, "Genealogy"): the Genealogy project owns the app.
+- 2026-12-14 (owner, "Open the GPL PR"): the license change is opened as a pull request.

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "OneFamily connectors: importers for the files people export themselves, each checked against the terms register, with loud schema checks and provenance on every record.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": false,
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },

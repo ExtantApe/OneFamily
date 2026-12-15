@@ -11,7 +11,7 @@ import type { LabelInstruction } from './extension/wire'
 export const USE_KINDS = ['personal', 'for-someone-else', 'sanctioned-lab', 'wildlife-agency'] as const
 export type UseKind = (typeof USE_KINDS)[number]
 /** The policy version the answer was given against. */
-export const USE_POLICY_VERSION = 'draft 2026-11-10'
+export const USE_POLICY_VERSION = 'request 2026-12-14'
 
 export type UseDeclaration = { use: UseKind; at: string; policy: string }
 

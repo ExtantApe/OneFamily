@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "OneFamily hypothesis engine: scores competing family trees against observed shared DNA by simulating each tree, and reports odds, never a single answer.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": false,
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
