@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "OneFamily analysis: groups DNA matches from the DNA alone, with a seeded Leiden implementation, consensus clustering, two-way side splits and cautious seeded placement. Same inputs and seeds, same answer.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": false,
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },

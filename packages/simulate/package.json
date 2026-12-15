@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "OneFamily planted test families: simulated families with known answers (a misattributed father, a half-sibling line, double cousins, an intermarried community), exported in the same shapes real tools produce.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": false,
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },

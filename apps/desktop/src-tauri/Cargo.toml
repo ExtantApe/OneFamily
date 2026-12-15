@@ -3,7 +3,7 @@ name = "onefamily"
 version = "0.0.0"
 description = "OneFamily for Mac"
 authors = ["Captive Origins"]
-license-file = "../../../LICENSE"
+license = "GPL-3.0-only"
 edition = "2021"
 
 [lib]

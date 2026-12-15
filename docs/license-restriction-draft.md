@@ -1,5 +1,7 @@
 # Use restriction: draft text for the license
 
+**Not used, 2026-12-14.** The owner chose GPL 3.0 with the use policy as a stated request instead of a license term. This draft is kept for the record only.
+
 **DRAFT, 2026-11-25 (task K136). For the owner and a legal review. Nothing here is in force.** `LICENSE` is unchanged: PolyForm Noncommercial 1.0.0, with a `Required Notice` line that already carries a short draft restriction. This file is the longer wording to review before the first release.
 
 ## What the owner decided

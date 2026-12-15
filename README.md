@@ -29,9 +29,9 @@ DNA-first genetic genealogy for Mac. OneFamily groups your DNA matches before yo
 
 It's part of the [OneOrigin](https://github.com/ExtantApe/OnePhylogeny/blob/main/docs/oneorigin/README.md) family. Family trees are drawn with OnePedigree's views.
 
-## Who may use it
+## Who we ask to use it
 
-See [USE-POLICY.md](USE-POLICY.md). It's for family research, your own or someone else's. Law-enforcement use isn't allowed, except through an appropriately sanctioned lab.
+See [USE-POLICY.md](USE-POLICY.md). It's for family research, your own or someone else's. We ask that law enforcement not use it, except through an appropriately sanctioned lab. That's a request, not a license term: the GPL lets anyone use the app for any purpose.
 
 ## Install
 
@@ -79,4 +79,15 @@ The simulator's limits: crossovers have no interference, matches below 8 cM and 
 
 ## License
 
-Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE), with the use restriction in its Required Notice. This license doesn't make it open source.
+OneFamily is open source under the [GNU General Public License, version 3 only](LICENSE) (SPDX: `GPL-3.0-only`). Copyright 2026 EXTANT APE. See [NOTICE](NOTICE) for the parts that come from elsewhere.
+
+### What this means for you
+
+- **People using it:** use it for anything, at home or at work, free.
+- **If you change it for yourself:** go ahead. Changes you keep to yourself stay yours.
+- **If you share or sell a copy, changed or not:** give everyone who gets it the full source code under GPL 3.0, and keep the copyright and license notices. That covers the Mac app and the Chrome extension alike.
+- **If you build it into your own app and share that:** your whole app has to be GPL 3.0 too.
+- **Businesses:** you can use it freely, but you can't ship a closed version.
+- **The family tree views:** they come from OnePedigree, which is AGPL 3.0. GPL 3.0 allows the two together, and those parts keep their AGPL terms.
+- **Law enforcement:** the license allows any use, but we ask you not to use it except through an appropriately sanctioned lab. See [USE-POLICY.md](USE-POLICY.md).
+- **No warranty:** it comes as is.

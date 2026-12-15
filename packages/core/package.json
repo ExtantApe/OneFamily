@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "OneFamily core: the data model, provenance, the blind-first gate and the terms register, with no app, network or database dependency.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": false,
   "exports": {

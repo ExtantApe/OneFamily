@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "description": "OneFamily for Mac: a library folder of your DNA match data, the use-policy and backup setup, and kits, matches, a theory page and backups on a made-up demo family.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "GPL-3.0-only",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && pnpm build:host",

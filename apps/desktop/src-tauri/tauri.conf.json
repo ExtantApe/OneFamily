@@ -34,7 +34,9 @@
     "category": "Education",
     "resources": {
       "../host-dist/host.mjs": "host/host.mjs",
-      "binaries/node-LICENSE": "licenses/node-LICENSE"
+      "binaries/node-LICENSE": "licenses/node-LICENSE",
+      "../../../LICENSE": "licenses/LICENSE",
+      "../../../NOTICE": "licenses/NOTICE"
     },
     "icon": [
       "icons/32x32.png",
