@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { MATCH_LIST_COLUMNS, MATCH_TREE_COLUMNS, SHARED_MATCH_COLUMNS } from '@extantape/onefamily-simulate'
+import { MATCH_LIST_COLUMNS, MATCH_TREE_COLUMNS, SHARED_MATCH_COLUMNS } from '@extantape/onceremoved-simulate'
 import { MATCH_LIST_REQUIRED, SHARED_REQUIRED, TREE_SOURCE_COLUMNS } from '../src/index.js'
 
 const doc = readFileSync(fileURLToPath(new URL('../../../docs/export-coverage.md', import.meta.url)), 'utf8')

@@ -49,8 +49,8 @@ export function GeneticMapCard({ onChange }: { onChange?: () => void }) {
       ) : (
         <>
           <p>
-            Comparisons use an approximate rule of 1 cM per million base pairs. A published genetic map measures segments more accurately. OneFamily doesn’t
-            include one, but it can download the usual GRCh37 map onto this Mac for you.
+            Comparisons use an approximate rule of 1 cM per million base pairs. A published genetic map measures segments more accurately. Once Removed doesn’t
+            include one, but it can download the usual GRCh37 map onto this computer for you.
           </p>
           {!confirming ? (
             <button type="button" disabled={busy} onClick={() => setConfirming(true)}>

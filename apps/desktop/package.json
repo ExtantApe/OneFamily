@@ -1,9 +1,9 @@
 {
-  "name": "onefamily-desktop",
+  "name": "onceremoved-desktop",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "OneFamily for Mac: a library folder of your DNA match data, the use-policy and backup setup, and kits, matches, a theory page and backups on a made-up demo family.",
+  "description": "Once Removed for Mac and Windows: a library folder of your DNA match data, the use-policy and backup setup, and kits, matches, a theory page and backups on a made-up demo family.",
   "license": "GPL-3.0-only",
   "scripts": {
     "dev": "vite",
@@ -18,11 +18,11 @@
     "app:build": "tauri build"
   },
   "dependencies": {
-    "@extantape/onefamily-analysis": "workspace:*",
-    "@extantape/onefamily-connectors": "workspace:*",
-    "@extantape/onefamily-core": "workspace:*",
-    "@extantape/onefamily-library": "workspace:*",
-    "@extantape/onefamily-simulate": "workspace:*",
+    "@extantape/onceremoved-analysis": "workspace:*",
+    "@extantape/onceremoved-connectors": "workspace:*",
+    "@extantape/onceremoved-core": "workspace:*",
+    "@extantape/onceremoved-library": "workspace:*",
+    "@extantape/onceremoved-simulate": "workspace:*",
     "@extantape/onepedigree-core": "0.1.0-alpha.22",
     "@extantape/onepedigree-react": "0.1.0-alpha.22",
     "@tauri-apps/api": "^2",

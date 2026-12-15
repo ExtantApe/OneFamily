@@ -1,7 +1,7 @@
-OneFamily
+Once Removed
 Copyright 2026 EXTANT APE (https://github.com/ExtantApe)
 
-OneFamily is licensed under the GNU General Public License, version 3 only
+Once Removed is licensed under the GNU General Public License, version 3 only
 (SPDX: GPL-3.0-only). The full text is in LICENSE.
 
 Parts that come from elsewhere:
@@ -10,12 +10,14 @@ Parts that come from elsewhere:
   Copyright 2026 EXTANT APE, licensed under the GNU Affero General Public
   License, version 3 only. Section 13 of GPL 3.0 and of AGPL 3.0 lets the two
   be combined. Those parts keep their AGPL 3.0 terms.
-- The Mac app ships the official Node.js build, under Node.js's own license,
-  included in the app as licenses/node-LICENSE.
+- The Mac and Windows apps ship the official Node.js build for their system,
+  under Node.js's own license, included in the app as licenses/node-LICENSE.
+  LICENSE and NOTICE are included in the app as licenses/LICENSE and
+  licenses/NOTICE.
 
 Earlier license: until 2026-12-14 this repository was under the PolyForm
 Noncommercial License 1.0.0 with a use restriction. No release was ever made
 under it.
 
-Use request: USE-POLICY.md asks that law enforcement not use OneFamily except
+Use request: USE-POLICY.md asks that law enforcement not use Once Removed except
 through an appropriately sanctioned lab. It is a request, not a license term.

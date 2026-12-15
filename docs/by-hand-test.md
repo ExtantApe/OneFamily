@@ -7,11 +7,11 @@ Before you start: build the app from the release commit, and keep notes of anyth
 ## A. Install and open
 
 1. Download the `.dmg` from the draft GitHub Release (not the repo) and open it.
-2. Drag OneFamily to Applications.
+2. Drag Once Removed to Applications.
 3. Open it once. macOS will refuse. This is expected, because the app isn't notarized.
 4. Open System Settings > Privacy & Security, scroll down, click **Open Anyway**, and click **Open** when the warning comes back.
-5. Quit the app. Run `xattr -dr com.apple.quarantine "/Applications/OneFamily.app"` in Terminal, then open it again. It should open with no warning.
-6. Check the window title, the menu-bar name and the toolbar mark all say OneFamily, and that the mark is readable in light and dark appearance (Settings > Appearance).
+5. Quit the app. Run `xattr -dr com.apple.quarantine "/Applications/Once Removed.app"` in Terminal, then open it again. It should open with no warning.
+6. Check the window title, the menu-bar name and the toolbar mark all say Once Removed, and that the mark is readable in light and dark appearance (Settings > Appearance).
 
 ## B. First launch
 
@@ -24,10 +24,10 @@ Before you start: build the app from the release commit, and keep notes of anyth
 
 1. Add a folder inside iCloud Drive or Dropbox as a destination. The app should say copies there are encrypted with a key in the Keychain.
 2. Click **Back up everywhere**. Each destination should report files copied and checked.
-3. Open Keychain Access, search "OneFamily backup key". There should be one item. Check which apps it lists under Access Control. Write down what you see.
+3. Open Keychain Access, search "Once Removed backup key". There should be one item. Check which apps it lists under Access Control. Write down what you see.
 4. On the Backups screen, find **Backup key** and click **Show a recovery copy**. A key in groups of four with a six-character check should appear. Click **Hide it** and check it disappears.
 5. Check the copy isn't in the library folder, the decisions log or the clipboard (paste somewhere harmless).
-6. When done, delete the "OneFamily backup key" item in Keychain Access and the throwaway folders.
+6. When done, delete the "Once Removed backup key" item in Keychain Access and the throwaway folders.
 
 ## D. The demo family
 
@@ -52,7 +52,7 @@ Before you start: build the app from the release commit, and keep notes of anyth
 
 ## G. Close down
 
-1. Quit the app. Check no OneFamily process is left running (`pgrep -fl OneFamily`).
+1. Quit the app. Check no Once Removed process is left running (`pgrep -fl Once Removed`).
 2. Remove the throwaway library, backup folders and the Keychain item.
 
 Anything that fails goes back as a task, with the step number.

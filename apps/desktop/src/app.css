@@ -1,4 +1,4 @@
-/* OneFamily for Mac. OneOrigin colours (docs/oneorigin/guidelines.md in onephylogeny), under the --of- prefix.
+/* Once Removed. Stand-in colours until the Brand project supplies Once Removed's own, under the --of- prefix.
    Light and dark each get their own values; Settings > Appearance can force one. */
 :root {
   color-scheme: light dark;
@@ -7,7 +7,7 @@
   --of-text: #1d2330;
   --of-muted: #5b6577;
   --of-border: #c9ced8;
-  /* Edges of things you press or type in, and the keyboard focus ring: the shared OneOrigin values, 3:1 or better
+  /* Edges of things you press or type in, and the keyboard focus ring: stand-in values, 3:1 or better
      (design audit 2026-11-16, K677). The accent is too faint to be a ring on white. */
   --of-control: #7f8693;
   --of-focus: #a65f20;

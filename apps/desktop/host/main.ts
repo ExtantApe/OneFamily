@@ -1,6 +1,6 @@
 /**
- * The host as the Mac app runs it: one JSON request per line on stdin, one JSON reply per line on stdout,
- * in order. Nothing else is written to stdout. The state folder comes from ONEFAMILY_STATE_DIR.
+ * The host as the app runs it: one JSON request per line on stdin, one JSON reply per line on stdout,
+ * in order. Nothing else is written to stdout. The state folder comes from ONCEREMOVED_STATE_DIR.
  */
 import { createInterface } from 'node:readline'
 import { createHost, defaultStateDir } from './handlers'
@@ -8,8 +8,8 @@ import { keychainStore } from './keychain'
 import { noKeyStore } from './keys'
 import { listenForExtension, socketPath } from './extension/socket'
 
-const stateDir = process.env['ONEFAMILY_STATE_DIR'] || defaultStateDir()
-// The real Keychain on a Mac. Tests and the browser dev server never use it.
+const stateDir = process.env['ONCEREMOVED_STATE_DIR'] || defaultStateDir()
+// The real Keychain on a Mac. Windows has no key store yet, so cloud-synced backups are refused there. Tests and the browser dev server never use it.
 const host = createHost({ stateDir, keys: process.platform === 'darwin' ? keychainStore() : noKeyStore })
 
 // The extension reaches the app through Chrome's native messaging host, which relays over this socket (ADR 0009).

@@ -1,14 +1,14 @@
 /**
- * Talking to the Node host. In the Mac app, through the `host_call` command (the native side starts the
+ * Talking to the Node host. In the app, through the `host_call` command (the native side starts the
  * host and passes messages). In a plain browser during `pnpm dev`, through the dev server.
  */
 import type { HostApi, HostMethod } from '../host/protocol'
 
-export const inMacApp = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
+export const inApp = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
 
 export async function call<M extends HostMethod>(method: M, ...args: HostApi[M]['params'] extends Record<string, never> ? [] : [HostApi[M]['params']]): Promise<HostApi[M]['result']> {
   const params = args[0] ?? {}
-  if (inMacApp) {
+  if (inApp) {
     const { invoke } = await import('@tauri-apps/api/core')
     try {
       return (await invoke('host_call', { method, params })) as HostApi[M]['result']
@@ -24,9 +24,9 @@ export async function call<M extends HostMethod>(method: M, ...args: HostApi[M][
   return body.result as HostApi[M]['result']
 }
 
-/** The system folder picker in the Mac app. Null in a browser, where the screens offer a path field instead. */
+/** The system folder picker in the app. Null in a browser, where the screens offer a path field instead. */
 export async function pickFolder(title: string): Promise<string | null> {
-  if (!inMacApp) return null
+  if (!inApp) return null
   const { open } = await import('@tauri-apps/plugin-dialog')
   const picked = await open({ directory: true, multiple: false, title, canCreateDirectories: true })
   return typeof picked === 'string' ? picked : null

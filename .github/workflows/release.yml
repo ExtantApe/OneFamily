@@ -1,0 +1,100 @@
+name: Release
+# Builds the Mac and Windows apps from a tag `desktop-vX.Y.Z` and attaches them to a DRAFT GitHub Release.
+# The draft is never published by this workflow: the owner reads it and publishes it by hand.
+# Both builds are unsigned for now (see docs/windows.md and RELEASING.md). `workflow_dispatch` is for a dry run: it builds
+# and uploads the installers as workflow artifacts and makes no Release.
+on:
+  push:
+    tags: ['desktop-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: mac-arm64, os: macos-latest, bundles: dmg, glob: 'apps/desktop/src-tauri/target/release/bundle/dmg/*.dmg' }
+          - { name: mac-x64, os: macos-15-intel, bundles: dmg, glob: 'apps/desktop/src-tauri/target/release/bundle/dmg/*.dmg' }
+          - { name: windows-x64, os: windows-latest, bundles: nsis, glob: 'apps/desktop/src-tauri/target/release/bundle/nsis/*.exe' }
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: Version files match the tag
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          v="${GITHUB_REF_NAME#desktop-v}"
+          for f in apps/desktop/package.json apps/desktop/src-tauri/tauri.conf.json; do
+            grep -q "\"version\": \"$v\"" "$f" || { echo "$f is not at version $v"; exit 1; }
+          done
+          grep -q "^version = \"$v\"" apps/desktop/src-tauri/Cargo.toml || { echo "Cargo.toml is not at version $v"; exit 1; }
+      - name: LICENSE and NOTICE are in the repo, and the bundle config ships them
+        shell: bash
+        run: |
+          test -s LICENSE && test -s NOTICE
+          grep -q '"../../../LICENSE": "licenses/LICENSE"' apps/desktop/src-tauri/tauri.conf.json
+          grep -q '"../../../NOTICE": "licenses/NOTICE"' apps/desktop/src-tauri/tauri.conf.json
+          grep -q 'node-LICENSE' apps/desktop/src-tauri/tauri.conf.json
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+      - run: pnpm install --frozen-lockfile
+      # The Tauri config's beforeBuildCommand runs `pnpm fetch:node && pnpm build`: it downloads this platform's Node,
+      # checks it against the pinned SHA-256, and builds the host.
+      - name: Build the installer
+        run: pnpm --filter onceremoved-desktop tauri build --bundles ${{ matrix.bundles }}
+      - name: The installer's Node and licenses are in the build
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            # An NSIS installer can be listed with 7-Zip, which the Windows runner has.
+            exe=$(ls apps/desktop/src-tauri/target/release/bundle/nsis/*.exe)
+            list=$(7z l "$exe")
+            for f in 'licenses\\LICENSE' 'licenses\\NOTICE' 'licenses\\node-LICENSE' 'node.exe'; do
+              grep -qF "$f" <<<"$list" || { echo "$f is missing from the installer"; echo "$list"; exit 1; }
+            done
+          else
+            app=$(ls -d apps/desktop/src-tauri/target/release/bundle/macos/*.app)
+            for f in LICENSE NOTICE node-LICENSE; do test -s "$app/Contents/Resources/licenses/$f" || { echo "licenses/$f missing from the app"; exit 1; }; done
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.name }}
+          path: ${{ matrix.glob }}
+          if-no-files-found: error
+  draft-release:
+    name: Draft release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          path: installers
+          pattern: installer-*
+          merge-multiple: true
+      - name: Create the draft Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp LICENSE NOTICE installers/
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Once Removed ${GITHUB_REF_NAME#desktop-v}" \
+            --notes "Draft. Unsigned builds for Mac and Windows: see RELEASING.md for how to open them past the macOS and Windows warnings." \
+            installers/*

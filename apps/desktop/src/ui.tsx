@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import { createContext, useContext, useId, useState, type ReactNode } from 'react'
-import { inMacApp, pickFolder } from './api'
+import { inApp, pickFolder } from './api'
 
 /** Lucide icons at the suite's 1.75 stroke. Decorative: the text beside them carries the meaning. */
 export function Icon({ of: Of, size = 16 }: { of: LucideIcon; size?: number }) {
@@ -27,13 +27,13 @@ export function ErrorBox({ error, onDismiss }: { error: string | null; onDismiss
 }
 
 /**
- * Choosing a folder. In the Mac app, the system folder picker. In a browser during development there's no
+ * Choosing a folder. In the app, the system folder picker. In a browser during development there's no
  * picker, so a labelled path field takes its place.
  */
 export function FolderField({ label, action, onChoose, busy }: { label: string; action: string; onChoose: (path: string) => Promise<boolean | void>; busy?: boolean }) {
   const id = useId()
   const [path, setPath] = useState('')
-  if (inMacApp)
+  if (inApp)
     return (
       <button
         type="button"
@@ -58,7 +58,7 @@ export function FolderField({ label, action, onChoose, busy }: { label: string; 
     >
       <label htmlFor={id}>
         {label}
-        <input id={id} value={path} onChange={(e) => setPath(e.target.value)} placeholder="~/Documents/OneFamily" spellCheck={false} autoComplete="off" />
+        <input id={id} value={path} onChange={(e) => setPath(e.target.value)} placeholder="~/Documents/OnceRemoved" spellCheck={false} autoComplete="off" />
       </label>
       <button type="submit" className="ol-primary" disabled={busy || !path.trim()}>
         {action}

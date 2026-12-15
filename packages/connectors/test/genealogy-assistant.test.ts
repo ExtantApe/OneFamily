@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { fileURLToPath } from 'node:url'
-import { BlindGate, CapabilityRefused, ImportRefused, registerFromFiles, sha256Hex } from '@extantape/onefamily-core'
+import { BlindGate, CapabilityRefused, ImportRefused, registerFromFiles, sha256Hex } from '@extantape/onceremoved-core'
 import { loadTermsRegister } from '../../core/src/node.js'
-import { exportKit, standardFamily } from '@extantape/onefamily-simulate'
+import { exportKit, standardFamily } from '@extantape/onceremoved-simulate'
 import { importGenealogyAssistant, parseCsv } from '../src/index.js'
 
 const terms = loadTermsRegister(fileURLToPath(new URL('../../../terms', import.meta.url)))

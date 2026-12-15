@@ -75,7 +75,7 @@ export function BackupSetup({ backups, onBackups, setup = false }: { backups: Ba
       )}
       {setup && missing > 0 && (
         <p>
-          {missing === 1 ? 'Choose one more destination.' : `Choose ${missing} destinations.`} The best place is a disk that isn’t the one this Mac runs from.
+          {missing === 1 ? 'Choose one more destination.' : `Choose ${missing} destinations.`} The best place is a disk that isn’t the one this computer runs from.
         </p>
       )}
       <FolderField label="Backup folder" action={backups.destinations.length ? 'Add another destination…' : 'Add a destination…'} busy={busy} onChoose={(path) => run(() => call('addDestination', { path }))} />
@@ -174,7 +174,7 @@ export function BackupsScreen({ backups, onBackups }: { backups: BackupState; on
 
 /**
  * A recovery copy of the backup key. Backups in cloud-synced folders are encrypted with a key that lives only in
- * this Mac's Keychain, so without a copy a lost Mac means unreadable backups. The copy is fetched when asked for,
+ * this computer's Keychain, so without a copy a lost computer means unreadable backups. The copy is fetched when asked for,
  * shown on screen only, and never written to the library, a log or the clipboard.
  */
 function BackupKeyCard() {
@@ -185,8 +185,8 @@ function BackupKeyCard() {
     <section aria-labelledby="key-h">
       <h2 id="key-h">Backup key</h2>
       <p>
-        Backups in cloud-synced folders are encrypted on this Mac. The key is kept in this Mac’s Keychain. If this Mac is lost, you need a copy of the key to read
-        those backups. Write it down or print it, and keep it somewhere that isn’t this Mac.
+        Backups in cloud-synced folders are encrypted on this computer. The key is kept in this computer’s Keychain. If this computer is lost, you need a copy of the key to read
+        those backups. Write it down or print it, and keep it somewhere that isn’t this computer.
       </p>
       <ErrorBox error={error} onDismiss={() => setError(null)} />
       {copy === null ? (

@@ -59,7 +59,7 @@ export function KitsScreen({ data }: { data: KitsResult }) {
       </div>
       {data.comparisons.length > 0 && (
         <section className="ol-card">
-          <h2 style={{ marginTop: 0 }}>Compared on this Mac</h2>
+          <h2 style={{ marginTop: 0 }}>Compared on this computer</h2>
           <ul style={{ margin: 0 }}>
             {data.comparisons.map((c) => (
               <li key={`${c.a}-${c.b}`}>
@@ -69,7 +69,7 @@ export function KitsScreen({ data }: { data: KitsResult }) {
             ))}
           </ul>
           <p className="ol-hint" style={{ marginTop: 8 }}>
-            Measured from their raw DNA on this Mac, with {data.comparisons[0]!.map}. The approximate rule is good enough to see close relatives, not to measure small segments exactly. The relationships listed are every one whose observed range in the Shared cM Project (version 4) holds that number, from DNA alone. Phasing and rebuilding stop if the DNA doesn’t fit the relationship they rely on.
+            Measured from their raw DNA on this computer, with {data.comparisons[0]!.map}. The approximate rule is good enough to see close relatives, not to measure small segments exactly. The relationships listed are every one whose observed range in the Shared cM Project (version 4) holds that number, from DNA alone. Phasing and rebuilding stop if the DNA doesn’t fit the relationship they rely on.
           </p>
         </section>
       )}

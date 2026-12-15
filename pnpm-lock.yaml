@@ -23,19 +23,19 @@ importers:
 
   apps/desktop:
     dependencies:
-      '@extantape/onefamily-analysis':
+      '@extantape/onceremoved-analysis':
         specifier: workspace:*
         version: link:../../packages/analysis
-      '@extantape/onefamily-connectors':
+      '@extantape/onceremoved-connectors':
         specifier: workspace:*
         version: link:../../packages/connectors
-      '@extantape/onefamily-core':
+      '@extantape/onceremoved-core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@extantape/onefamily-library':
+      '@extantape/onceremoved-library':
         specifier: workspace:*
         version: link:../../packages/library
-      '@extantape/onefamily-simulate':
+      '@extantape/onceremoved-simulate':
         specifier: workspace:*
         version: link:../../packages/simulate
       '@extantape/onepedigree-core':
@@ -93,10 +93,10 @@ importers:
 
   apps/extension:
     devDependencies:
-      '@extantape/onefamily-core':
+      '@extantape/onceremoved-core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@extantape/onefamily-simulate':
+      '@extantape/onceremoved-simulate':
         specifier: workspace:*
         version: link:../../packages/simulate
       '@types/node':
@@ -114,24 +114,24 @@ importers:
 
   packages/analysis:
     dependencies:
-      '@extantape/onefamily-core':
+      '@extantape/onceremoved-core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
-      '@extantape/onefamily-connectors':
+      '@extantape/onceremoved-connectors':
         specifier: workspace:*
         version: link:../connectors
-      '@extantape/onefamily-simulate':
+      '@extantape/onceremoved-simulate':
         specifier: workspace:*
         version: link:../simulate
 
   packages/connectors:
     dependencies:
-      '@extantape/onefamily-core':
+      '@extantape/onceremoved-core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
-      '@extantape/onefamily-simulate':
+      '@extantape/onceremoved-simulate':
         specifier: workspace:*
         version: link:../simulate
 
@@ -139,13 +139,13 @@ importers:
 
   packages/hypothesis:
     dependencies:
-      '@extantape/onefamily-simulate':
+      '@extantape/onceremoved-simulate':
         specifier: workspace:*
         version: link:../simulate
 
   packages/library:
     dependencies:
-      '@extantape/onefamily-core':
+      '@extantape/onceremoved-core':
         specifier: workspace:*
         version: link:../core
 

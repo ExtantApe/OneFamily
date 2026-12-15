@@ -1,19 +1,19 @@
 /**
  * The Node host: everything the window asks for that needs files. It calls the sibling packages unchanged,
- * and holds no app logic they should own. The Mac app runs it as a child process (host/main.ts); `pnpm dev`
+ * and holds no app logic they should own. The app runs it as a child process (host/main.ts); `pnpm dev`
  * in a browser serves it from the Vite dev server; tests call it directly.
  */
 import { createHash } from 'node:crypto'
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { isAbsolute, join, relative, resolve, sep } from 'node:path'
-import { BlindGate, compareKits, fittingRelationships, ONE_CM_PER_MB, RELATIONSHIP_WORDS, sha256Hex, TermsRegister, type Unblinding } from '@extantape/onefamily-core'
-import { clusterKit, type ClusterRun } from '@extantape/onefamily-analysis'
-import { importCollectedPages, importGenealogyAssistant, importRawDna, type ImportResult, type RawImport } from '@extantape/onefamily-connectors'
+import { BlindGate, compareKits, fittingRelationships, ONE_CM_PER_MB, RELATIONSHIP_WORDS, sha256Hex, TermsRegister, type Unblinding } from '@extantape/onceremoved-core'
+import { clusterKit, type ClusterRun } from '@extantape/onceremoved-analysis'
+import { importCollectedPages, importGenealogyAssistant, importRawDna, type ImportResult, type RawImport } from '@extantape/onceremoved-connectors'
 import {
   appendDecision, backupTo, backupVerdict, canLowerBypass, checkBackup, decisionsPath, initLibrary, isCloudSynced, listFiles, openLibrary,
   buildCache, cacheDigest, dueItems, dueMessage, readDecisions, storeExport, type BypassLevel, type Decision,
-} from '@extantape/onefamily-library'
+} from '@extantape/onceremoved-library'
 import type { PedigreeDocument } from '@extantape/onepedigree-core'
 import { withCandidateFathers, type TreePerson } from '../src/pedigree'
 import { createDemoLibrary, DEMO_NOTE } from './demo'
@@ -212,11 +212,11 @@ export function createHost(opts: {
       if (!existsSync(d)) problems.push('This folder can’t be found. If it’s on a disk that isn’t plugged in, connect it and look again.')
       else {
         if (cloud && !keys.available) problems.push('This folder is synced to a cloud service, so copies there must be encrypted, and no key store is in use. Choose a folder that isn’t synced.')
-        if (cloud && keys.available) warnings.push('Synced to a cloud service: copies here are encrypted on this Mac first, with a key kept in the Keychain. Keep a recovery copy of the key.')
+        if (cloud && keys.available) warnings.push('Synced to a cloud service: copies here are encrypted on this computer first, with a key kept in the Keychain. Keep a recovery copy of the key.')
         if (devs[i] === libDev) warnings.push('On the same disk as the library, so one failed disk would take both.')
         if (devs.some((x, j) => j !== i && x !== null && x === devs[i])) warnings.push('On the same disk as another backup destination.')
         const key = cloud ? await keys.backupKey(lib) : null
-        const mine = readdirSync(d).filter((n) => n.startsWith('OneFamily backup ')).sort().reverse()
+        const mine = readdirSync(d).filter((n) => n.startsWith('Once Removed backup ')).sort().reverse()
         for (const name of mine) {
           const folder = join(d, name)
           const manifest = join(folder, 'BACKUP-MANIFEST.sha256')
@@ -224,7 +224,7 @@ export function createHost(opts: {
           // Only copies of this library count: its library.json must be the one in the copy.
           if (!readFileSync(manifest, 'utf8').split('\n').some((l) => l === `${libHash}  library.json`)) continue
           const found = await checkBackup(folder, key ?? undefined)
-          if (found.length === 0) lastCheckedBackup = stampToIso(name.slice('OneFamily backup '.length))
+          if (found.length === 0) lastCheckedBackup = stampToIso(name.slice('Once Removed backup '.length))
           else problems.push(`The newest copy here failed its check: ${found[0]}`)
           break
         }
@@ -347,7 +347,7 @@ export function createHost(opts: {
       const s = state()
       if (s.demo && (dir === s.demo || inside(dir, s.demo))) throw new HostError('That’s the made-up demo library. Choose a folder of your own.')
       if (existsSync(dir) && readdirSync(dir).filter((n) => !n.startsWith('.')).length && !existsSync(join(dir, 'library.json')))
-        throw new HostError('That folder already has other files in it. Choose an empty folder, or one that’s already a OneFamily library.')
+        throw new HostError('That folder already has other files in it. Choose an empty folder, or one that’s already a Once Removed library.')
       initLibrary(dir, now())
       s.home = dir
       s.current = dir
@@ -602,7 +602,7 @@ export function createHost(opts: {
     },
 
     /**
-     * The GEDmatch checklist (OneFamily plan section 5c). The app never uploads. The person uploads on
+     * The GEDmatch checklist (Once Removed plan section 5c). The app never uploads. The person uploads on
      * GEDmatch's own page, then records the kit number and its privacy setting here. Records go in the
      * decisions log. A minor's kit needs its own confirmation, and opt-in to law-enforcement matching is flagged.
      */

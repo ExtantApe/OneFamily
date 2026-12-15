@@ -3,10 +3,13 @@
  *
  *   node apps/desktop/host-dist/install-native-host.mjs --extension-id <id> [--node /path/to/node] [--dry-run]
  *
- * The extension ID must be the one trusted in OneFamily's settings (or the published one, once there is one).
- * It writes two files and prints them: a launcher in ~/Library/Application Support/OneFamily/native-host/
- * and Chrome's manifest in ~/Library/Application Support/Google/Chrome/NativeMessagingHosts/.
+ * The extension ID must be the one trusted in Once Removed's settings (or the published one, once there is one).
+ * It writes two files and prints them. On a Mac: a launcher in ~/Library/Application Support/OnceRemoved/native-host/
+ * and Chrome's manifest in ~/Library/Application Support/Google/Chrome/NativeMessagingHosts/. On Windows: a .cmd
+ * launcher and the manifest in %APPDATA%\\OnceRemoved\\native-host, plus one registry value under HKEY_CURRENT_USER
+ * (made with `reg add`, no administrator needed) that points Chrome at the manifest.
  */
+import { execFileSync } from 'node:child_process'
 import { chmodSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -20,23 +23,35 @@ const opt = (name: string) => {
 }
 const dryRun = args.includes('--dry-run')
 const ids = args.flatMap((a, i) => (args[i - 1] === '--extension-id' ? [a] : []))
-/** Node as the app finds it: ONEFAMILY_NODE, then Homebrew's stable links, then the Node running this script. */
+const win = process.platform === 'win32'
+/** Node as the app finds it: ONCEREMOVED_NODE, then Homebrew's stable links (Mac), then the Node running this script. */
 const defaultNode = () =>
-  [process.env['ONEFAMILY_NODE'], '/opt/homebrew/bin/node', '/usr/local/bin/node'].find((p): p is string => Boolean(p && existsSync(p))) ?? process.execPath
+  [process.env['ONCEREMOVED_NODE'], ...(win ? [] : ['/opt/homebrew/bin/node', '/usr/local/bin/node'])].find((p): p is string => Boolean(p && existsSync(p))) ?? process.execPath
 const hostScript = join(dirname(fileURLToPath(import.meta.url)), 'native-host.mjs')
 if (!existsSync(hostScript)) {
-  console.error(`Build the host first (pnpm --filter onefamily-desktop build:host): ${hostScript} is missing.`)
+  console.error(`Build the host first (pnpm --filter onceremoved-desktop build:host): ${hostScript} is missing.`)
   process.exit(1)
 }
 try {
-  const plan = installPlan({ home: homedir(), node: opt('--node') ?? defaultNode(), hostScript, developerIds: ids })
-  for (const f of plan) {
+  const plan = installPlan({
+    home: homedir(),
+    node: opt('--node') ?? defaultNode(),
+    hostScript,
+    developerIds: ids,
+    platform: process.platform,
+    appData: process.env['APPDATA'],
+  })
+  for (const r of plan.registry) {
+    console.log(`${dryRun ? 'Would set' : 'Setting'} ${r.key} = ${r.value}`)
+    if (!dryRun) execFileSync('reg', ['add', r.key, '/ve', '/t', 'REG_SZ', '/d', r.value, '/f'], { stdio: 'inherit' })
+  }
+  for (const f of plan.files) {
     console.log(`${dryRun ? 'Would write' : 'Writing'} ${f.path}`)
     if (dryRun) console.log(f.content)
     else {
       mkdirSync(dirname(f.path), { recursive: true })
       writeFileSync(f.path, f.content)
-      chmodSync(f.path, f.mode)
+      if (!win) chmodSync(f.path, f.mode)
     }
   }
   if (!dryRun) console.log('Done. Restart Chrome so it reads the new manifest.')

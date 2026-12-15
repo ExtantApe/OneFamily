@@ -1,8 +1,8 @@
 {
-  "name": "@extantape/onefamily-analysis",
+  "name": "@extantape/onceremoved-analysis",
   "version": "0.0.0",
   "private": true,
-  "description": "OneFamily analysis: groups DNA matches from the DNA alone, with a seeded Leiden implementation, consensus clustering, two-way side splits and cautious seeded placement. Same inputs and seeds, same answer.",
+  "description": "Once Removed analysis: groups DNA matches from the DNA alone, with a seeded Leiden implementation, consensus clustering, two-way side splits and cautious seeded placement. Same inputs and seeds, same answer.",
   "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -16,10 +16,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@extantape/onefamily-core": "workspace:*"
+    "@extantape/onceremoved-core": "workspace:*"
   },
   "devDependencies": {
-    "@extantape/onefamily-connectors": "workspace:*",
-    "@extantape/onefamily-simulate": "workspace:*"
+    "@extantape/onceremoved-connectors": "workspace:*",
+    "@extantape/onceremoved-simulate": "workspace:*"
   }
 }

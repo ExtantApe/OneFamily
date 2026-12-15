@@ -1,10 +1,11 @@
 /**
  * The app's own small state file, kept beside the cache (ADR 0005), never in the library: which folder is
- * the user's library, where the demo is, and the backup destinations chosen for each library on this Mac.
+ * the user's library, where the demo is, and the backup destinations chosen for each library on this computer.
  * Written atomically, so a crash leaves the old file or the new one.
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
+import { win32 } from 'node:path'
 import { join } from 'node:path'
 
 export type AppState = {
@@ -22,7 +23,11 @@ export type AppState = {
 
 const EMPTY: AppState = { version: 1, home: null, demo: null, current: null, destinations: {} }
 
-export const defaultStateDir = () => join(homedir(), 'Library', 'Application Support', 'OneFamily')
+/** ~/Library/Application Support/OnceRemoved on a Mac, %APPDATA%\\OnceRemoved on Windows (the app passes the same place in ONCEREMOVED_STATE_DIR). */
+export const defaultStateDir = (platform: string = process.platform, env: Record<string, string | undefined> = process.env) =>
+  platform === 'win32'
+    ? win32.join(env['APPDATA'] || win32.join(homedir(), 'AppData', 'Roaming'), 'OnceRemoved')
+    : join(homedir(), 'Library', 'Application Support', 'OnceRemoved')
 
 export function readState(dir: string): AppState {
   const path = join(dir, 'app-state.json')

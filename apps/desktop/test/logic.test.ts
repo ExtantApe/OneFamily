@@ -230,20 +230,14 @@ describe('masking years and places for shares (plan 2b)', async () => {
   })
 })
 
-describe('the OneFamily mark', () => {
-  it('is read from the locked OneOrigin copy, so the app has no second copy to drift', async () => {
+describe('the app mark', () => {
+  it('is read from the brand folder, so the app has no second copy to drift', async () => {
     const { readFileSync, existsSync } = await import('node:fs')
     const { fileURLToPath } = await import('node:url')
     const root = fileURLToPath(new URL('../../../', import.meta.url))
-    const lock = JSON.parse(readFileSync(`${root}brand/oneorigin.lock`, 'utf8')) as { files: Record<string, string> }
-    for (const f of ['marks/onefamily-dark.svg', 'marks/onefamily-small.svg']) {
-      expect(lock.files[f], f).toBeTruthy()
-      expect(existsSync(`${root}brand/oneorigin/${f}`)).toBe(true)
-    }
+    for (const f of ['marks/mark-dark.svg', 'marks/mark-small.svg']) expect(existsSync(`${root}brand/${f}`), f).toBe(true)
     const app = readFileSync(`${root}apps/desktop/src/App.tsx`, 'utf8')
-    expect(app).toMatch(/@brand\/marks\/onefamily-dark\.svg/)
-    expect(app).toMatch(/@brand\/marks\/onefamily-small\.svg/)
-    // No copy of the mark lives under the app.
-    expect(existsSync(`${root}apps/desktop/src/onefamily-small.svg`)).toBe(false)
+    expect(app).toMatch(/@brand\/marks\/mark-dark\.svg/)
+    expect(app).toMatch(/@brand\/marks\/mark-small\.svg/)
   })
 })

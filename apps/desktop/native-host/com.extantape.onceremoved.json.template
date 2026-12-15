@@ -1,0 +1,9 @@
+{
+  "name": "com.extantape.onceremoved",
+  "description": "Once Removed: lets the Once Removed extension talk to the Once Removed app on this computer.",
+  "path": "__HOST_PATH__",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://__EXTENSION_ID__/"
+  ]
+}

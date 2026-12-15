@@ -1,9 +1,9 @@
 import { AlignLeft, Upload, Eye, EyeOff, GitBranch, HardDrive, Network, Puzzle, Settings, Table2, Users } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { BackupState, ExtensionView, KitsResult, Status, TheoryResult } from '../host/protocol'
-import markDark from '@brand/marks/onefamily-dark.svg'
-import markSmall from '@brand/marks/onefamily-small.svg'
-import { call, inMacApp } from './api'
+import markDark from '@brand/marks/mark-dark.svg'
+import markSmall from '@brand/marks/mark-small.svg'
+import { call, inApp } from './api'
 import { firstLaunchStep, flowInputs } from './flow'
 import { BackupsScreen, Verdict } from './screens/Backups'
 import { FirstLaunch } from './screens/FirstLaunch'
@@ -107,8 +107,8 @@ export function App() {
         call('setPrivacy', { on: next }).then(onExt, () => setPrivacy(next))
       }
     }
-    // In the Mac app, View > Privacy owns Cmd+Shift+P and tells the window; the browser dev server listens for the key itself.
-    if (inMacApp) {
+    // In the app, View > Privacy owns Cmd+Shift+P and tells the window; the browser dev server listens for the key itself.
+    if (inApp) {
       let stop: (() => void) | undefined
       void import('@tauri-apps/api/event').then(({ listen }) =>
         listen('privacy-toggle', () => {
@@ -133,7 +133,7 @@ export function App() {
   }, [])
   useEffect(() => void refresh(), [refresh])
 
-  if (!status) return <p style={{ padding: 20 }}>{error ? `OneFamily couldn’t start its file helper: ${error}` : 'Opening…'}</p>
+  if (!status) return <p style={{ padding: 20 }}>{error ? `Once Removed couldn’t start its file helper: ${error}` : 'Opening…'}</p>
 
   const demo = Boolean(status.current?.demo)
   const step = demo ? 'ready' : firstLaunchStep(flowInputs(status, backups))
@@ -166,7 +166,7 @@ export function App() {
       <div className="ol-app">
         <header className="ol-toolbar">
           <span className="ol-title">
-            <img src={dark ? markDark : markSmall} alt="" width={22} height={22} /> OneFamily
+            <img src={dark ? markDark : markSmall} alt="" width={22} height={22} /> Once Removed
           </span>
           {demo && <span className="ol-badge ol-badge-demo">Made-up demo family</span>}
           <nav className="ol-nav" aria-label="Screens">
@@ -203,7 +203,7 @@ export function App() {
           <label style={{ marginBottom: 12 }}>
             Appearance
             <select value={appearance} onChange={(e) => setAppearance(e.target.value as Appearance)}>
-              <option value="auto">Auto (follow the Mac)</option>
+              <option value="auto">Auto (follow the system)</option>
               <option value="light">Light</option>
               <option value="dark">Dark</option>
             </select>
@@ -305,8 +305,8 @@ function DueBanner({ hasKits, path }: { hasKits: boolean; path: string | undefin
     setDue(null)
     if (!hasKits) return
     call('due').then(setDue, () => setDue(null))
-    // In the Mac app, a native notification at most once a day. Its text is counts only: no names or DNA details.
-    if (inMacApp) void notifyDue()
+    // In the app, a native notification at most once a day. Its text is counts only: no names or DNA details.
+    if (inApp) void notifyDue()
   }, [hasKits, path])
   if (!due || due.items.length === 0) return null
   return (
@@ -323,5 +323,5 @@ async function notifyDue() {
   const n = await import('@tauri-apps/plugin-notification')
   let ok = await n.isPermissionGranted()
   if (!ok) ok = (await n.requestPermission()) === 'granted'
-  if (ok) n.sendNotification({ title: 'OneFamily', body: claim.message })
+  if (ok) n.sendNotification({ title: 'Once Removed', body: claim.message })
 }

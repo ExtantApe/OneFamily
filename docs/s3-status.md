@@ -1,4 +1,4 @@
-# S3 status: OneFamily first release
+# S3 status: Once Removed first release
 
 Audited 2026-11-25 against `origin/main` at 0a2763d, then built on branch `s3-first-release`. Task text is as written around 2026-11-10, so each line says what the code does now.
 
@@ -16,10 +16,10 @@ Missing: the program's own public documentation. Searches on 2026-11-25 found no
 - License restriction: a short draft already sits in `LICENSE`'s Required Notice. Added `docs/license-restriction-draft.md` with the longer wording and the points for review. `LICENSE` is not changed.
 - Added `apps/desktop/test/use-policy.test.ts`: the policy, the screen's choices, the recorded version and the license notice agree, and all say draft.
 
-## K137: OneOrigin brand from a single source, plus the OneFamily mark
+## K137: OneOrigin brand from a single source, plus the Once Removed mark
 
 **Done, except two items that wait on decisions.**
-- The brand copy is locked (`brand/oneorigin.lock`, CI check) and already held OneFamily's mark.
+- The brand copy is locked (`brand/oneorigin.lock`, CI check) and already held Once Removed's mark.
 - New: the app toolbar now shows that mark, read from `brand/oneorigin/marks/` through an alias, with no second copy. `brand/README.md` was out of date and is fixed.
 - Waiting: the app icon and tile aren't decided (docs/decisions.md, 2026-11-12), so `src-tauri/icons/` is unchanged. The source in OnePhylogeny has moved ahead of the lock (`tokens.json`); relocking needs the owner's choice of source commit.
 - Not tested: how the mark looks on screen.

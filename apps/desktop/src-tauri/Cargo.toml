@@ -1,13 +1,13 @@
 [package]
-name = "onefamily"
+name = "onceremoved"
 version = "0.0.0"
-description = "OneFamily for Mac"
+description = "Once Removed for Mac and Windows"
 authors = ["Captive Origins"]
 license = "GPL-3.0-only"
 edition = "2021"
 
 [lib]
-name = "onefamily_lib"
+name = "onceremoved_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
